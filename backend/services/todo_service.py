@@ -119,3 +119,10 @@ def get_today_todos(db, user_id):
         Todo.due_date >= datetime.datetime.combine(today, datetime.time.min),
         Todo.due_date <= datetime.datetime.combine(today, datetime.time.max)
     ).all()
+
+
+def get_todo_by_id(db, id, user_id):
+    return db.query(Todo).filter(
+        Todo.id == id,
+        Todo.owner_id == user_id
+    ).first()

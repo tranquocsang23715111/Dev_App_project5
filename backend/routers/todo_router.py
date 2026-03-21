@@ -93,3 +93,16 @@ def update_todo(
         raise HTTPException(status_code=404, detail="Todo not found")
 
     return todo
+
+@router.get("/{id}")
+def get_todo_by_id(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    todo = todo_service.get_todo_by_id(db, id, current_user.id)
+
+    if not todo:
+        raise HTTPException(status_code=404, detail="Todo not found")
+
+    return todo
