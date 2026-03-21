@@ -10,6 +10,8 @@ class Todo(Base):
     description = Column(String, nullable=True)
 
     is_done = Column(Boolean, default=False)
+    due_date = Column(DateTime, nullable=True)
+    tags = Column(String, nullable=True)  # lưu dạng "work,study,urgent"
 
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
     updated_at = Column(

@@ -30,6 +30,8 @@ def create_todo(db, data, user_id):
     todo = Todo(
         title=data.title,
         description=data.description,
+        due_date=data.due_date,
+        tags=data.tags,
         owner_id=user_id,
         is_done=False,
         created_at=datetime.datetime.utcnow(),
@@ -99,3 +101,21 @@ def update_partial(db, id, data, user_id):
     db.refresh(todo)
 
     return todo
+
+
+def get_overdue_todos(db, user_id):
+    now = datetime.datetime.utcnow()
+    return db.query(Todo).filter(
+        Todo.owner_id == user_id,
+        Todo.due_date < now,
+        Todo.is_done == False
+    ).all()
+
+def get_today_todos(db, user_id):
+    today = datetime.datetime.utcnow().date()
+
+    return db.query(Todo).filter(
+        Todo.owner_id == user_id,
+        Todo.due_date >= datetime.datetime.combine(today, datetime.time.min),
+        Todo.due_date <= datetime.datetime.combine(today, datetime.time.max)
+    ).all()
